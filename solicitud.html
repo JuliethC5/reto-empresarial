@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Solicitud de Viaje</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body class="solicitud">
+   <div class="title-bar-2">
+    <h1>Dashboard</h1>
+    <button id="cerrar-sesion" class="logout-btn" title="Cerrar sesión" onclick="window.location.href='index.html'">
+      <span class="texto">Cerrar sesión</span>
+    </button>    
+   </div>
+   
+   <div class="form-section">
+    <h2>Registro de Solicitud de Viaje</h2>
+    <form>
+      <label for="nombre">Nombre del Solicitante:</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="fecha-inicio">Fecha de Inicio:</label>
+      <input type="date" id="fecha-inicio" name="fecha-inicio" required>
+
+      <label for="fecha-fin">Fecha de Fin:</label>
+      <input type="date" id="fecha-fin" name="fecha-fin" required>
+
+      <label for="destino">Destino:</label>
+      <input type="text" id="destino" name="destino" required>
+
+      <label for="observaciones">Observaciones:</label>
+      <textarea id="observaciones" name="observaciones" rows="4"></textarea>
+
+      <label for="estado">Estado de la Solicitud:</label>
+      <select id="estado" name="estado" required>
+        <option value="" disabled selected>-- Selecciona un estado --</option>
+        <option value="solicitado">Solicitado</option>
+        <option value="revision">En Revisión</option>
+        <option value="ejecucion">En Ejecución</option>
+        <option value="aprobado">Aprobado por el Usuario</option>
+        <option value="cerrado">Cerrado</option>
+      </select>
+
+      <div id="adjunto-container" style="display: none;">
+          <label for="adjunto">Adjuntar cotización:</label>
+          <input type="file" id="adjunto" name="adjunto" accept=".pdf,.jpg,.jpeg,.png,.xlsx,.docx">
+        </div>
+
+      <!-- Mostrar historial -->
+      <div id="historial-estado" class="timeline"></div>
+
+      <button type="submit">Enviar Solicitud</button>
+    </form>
+  </div>
+
+   <!-- Pie de página -->
+    <div class="footer">
+      <p>&copy; 2025 Todos los derechos reservados</p>
+    </div>
+
+  <!-- 🧠 Aquí va el script del rol -->
+  <script>
+    const rol = localStorage.getItem("rol");
+
+    if (rol !== "administrador" && rol !== "solicitante") {
+      alert("Acceso denegado. No se reconoce el rol.");
+      window.location.href = "index.html";
+    }
+
+    // Puedes usar condicionales para ocultar elementos
+    if (rol === "solicitante") {
+      const soloAdmin = document.querySelectorAll(".solo-admin");
+      soloAdmin.forEach(el => el.style.display = "none");
+    }
+  </script>
+
+  <!-- Script de cambio de estado -->
+  <script src="JS/historialEstado.js">
+   const estadoSelect = document.getElementById("estado");
+   const historialDiv = document.getElementById("historial-estado");
+   const adjuntoContainer = document.getElementById("adjunto-container");
+   const historialCambios = [];
+
+   estadoSelect.addEventListener("change", () => {
+    const nuevoEstado = estadoSelect.value;
+    const fechaHora = new Date().toLocaleString();
+    const registro = `Estado cambiado a <strong>${nuevoEstado}</strong> el ${fechaHora}`;
+
+  historialCambios.push(registro);
+  historialDiv.innerHTML = historialCambios.map(item => `<div>${item}</div>`).join("");
+
+  // Mostrar adjunto solo si el estado es "ejecucion"
+  if (nuevoEstado === "ejecucion") {
+    adjuntoContainer.style.display = "block";
+  } else {
+    adjuntoContainer.style.display = "none";
+  }
+});
+  </script>
+  
+  <!-- Script de backup local -->
+  <script src="JS/guardarSolicitud.js"></script>
+
+</body>
+</html>

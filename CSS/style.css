@@ -1,0 +1,372 @@
+/* === Estilos base para toda la aplicación === */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color:#101726;
+  color:#F2F2F2;
+}
+
+.footer {
+   background-color: #1E2940;
+  color: #F2F2F2;
+  padding: 10px;
+  text-align: center;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* === Contenedor principal === */
+
+.container {
+  flex: 1;
+  display: flex;
+  margin-top: 60px;
+  margin-bottom: 60px;
+}
+
+.inicio {
+  display: flex;
+  height: calc(100vh - 60px); /* Altura total menos el header fijo */
+}
+
+.left-side, .right-side {
+  flex: 1; /* Toman el mismo espacio: 50% cada uno */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* === banner bienvenida === */
+
+.text-area {
+  text-align: center;
+  margin: 20px;
+  align-content: center;
+}
+
+.image-area img {
+  max-width: 100%;
+  height: auto;
+  align-content: center;
+}
+
+/* === opciones login ===*/
+
+.right-side {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url('../IMG/fondoLogin.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  padding: 20px;
+}
+
+/* === titulo inicio, solicitud y admin === */
+
+.title-bar {
+  background-color: #1E2940; 
+  color: #F2F2F2; 
+  padding: 10px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1;
+}
+
+.title-bar h1 {
+  margin: 0;
+  text-align: center;
+  justify-content: center;
+}
+
+/* === formulario opcion login === */
+
+.left-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #101726;
+  padding: 20px;
+  color: #F2F2F2;
+}
+
+.login-box {
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  color: #fff;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.login-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-login {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.solicitante {
+  background-color: #007BFF;
+  color: white;
+}
+
+.solicitante:hover {
+  background-color: #0056b3;
+}
+
+.administrador {
+  background-color: #28A745;
+  color: white;
+}
+
+.administrador:hover {
+  background-color: #1e7e34;
+}
+
+/* === formulario del login solicitante y admin === */
+
+.form-section {
+  max-width: 800px;
+  margin: auto;
+  background: linear-gradient(to bottom right, #101726, #1E2940);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  }
+
+.form-section h2 {
+  margin-top: 0;
+  text-align: center;
+  }
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  text-align: left;
+  }
+
+input, textarea, select, button {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  }
+
+button {
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  cursor: pointer;
+  }
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.form-container {
+max-width: 600px;
+margin: auto;
+background-color: #ffffff;
+padding: 30px;
+border-radius: 12px;
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-container h2{
+text-align: center;
+margin-bottom: 25px;
+}
+
+select {
+width: 100%;
+padding: 10px;
+border: 1px solid #cccccc;
+border-radius: 6px;
+margin-bottom: 10px;
+background-color: white;
+font-size: 16px;
+box-sizing: border-box;
+}
+
+/* === titulo solicitud === */
+
+ .solicitud .title-bar-2,
+ .admin .title-bar-2 {
+ background-color: #1e2940;
+  color: white;
+  height: 60px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+}
+
+.solicitud .title-bar-2,
+.admin .title-bar-2 h1{
+  margin: 0;
+  flex: 1;
+  text-align: center;
+}
+
+/* === Botón de cerrar sesión === */
+
+.logout-btn {
+  position: absolute;
+  right: 20px;
+  top: 10px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  z-index: 3;
+  width:min-content;
+}
+
+.icono{
+  display: none; 
+  width: 40px; 
+  height: 40px;
+  
+}
+
+/* === formulario solicitud === */
+
+.solicitud .form-section {
+  margin-top: 80px; 
+}
+
+/* === Historial de cambios de estado === */
+
+.timeline div {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 10px;
+  border-left: 2px solid #007bff;
+}
+
+.timeline div::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  background-color: #007bff;
+  border-radius: 50%;
+}
+
+/* === adjuntar archivos === */
+
+#adjunto-container {
+  margin-top: 15px;
+  text-align: left;
+  display: none;
+}
+
+#adjunto {
+  margin-top: 5px;
+}
+
+
+/* === Responsive para pantallas pequeñas (celulares y tablets) === */
+@media screen and (max-width: 910px) {
+
+  body {
+    padding: 0 10px;
+  }
+
+  .container,
+  .inicio {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .left-side,
+  .right-side {
+    flex: none;
+    width: 100%;
+    padding: 10px;
+  }
+
+  .login-box {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .form-container,
+  .form-section {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .title-bar,
+  .title-bar-2 {
+    flex-direction: column;
+    height: auto;
+    padding: 15px;
+    text-align: center;
+  }
+
+  .footer {
+    position: static;
+    padding: 15px;
+    text-align: center;
+  }
+
+  .image-area img {
+    width: 100%;
+    height: auto;
+  }
+
+  .login-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

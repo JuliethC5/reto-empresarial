@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+    <div class="title-bar">
+      <h1>Formulario Login</h1>
+    </div>
+    <!-- Sección para el Administrador -->
+    <div class="form-section">
+      <h2>Acceso del Administrador</h2>
+      <form action="/submit-administrador" method="POST">
+        <label for="usuario-admin">Usuario:</label>
+        <input type="text" id="usuario-admin" name="usuario-admin" required>
+
+        <label for="password-admin">Contraseña:</label>
+        <input type="password" id="password-admin" name="password-admin" required>
+
+        <button type="submit" onclick="location.href='admin.html'">Iniciar Sesión</button>
+      </form>
+    </div>
+
+    <!-- Pie de página -->
+    <div class="footer">
+      <p>&copy; 2025 Todos los derechos reservados</p>
+    </div>
+
+    <script>
+        localStorage.setItem("rol", "solicitante");
+    </script>
+
+</body>
+</html>

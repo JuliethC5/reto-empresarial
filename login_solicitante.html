@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+    <div class="title-bar">
+      <h1>Formulario Login</h1>
+    </div>
+
+    <!-- Sección para el Solicitante -->
+    <div class="form-section">
+      <h2>Datos del Solicitante</h2>
+      <p id="bienvenida"></p>
+      <form onsubmit="loginUsuario(event)">
+        
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre-solicitante" name="nombre-solicitante" required>
+        
+        <label for="email">Correo Electrónico:</label>
+        <input type="email" id="email-solicitante" name="email-solicitante" required>
+
+        <label for="mensaje">Mensaje:</label>
+        <textarea id="mensaje-solicitante" name="mensaje-solicitante" rows="4" required></textarea>
+
+        <button type="submit" onclick="location.href='solicitud.html'">Enviar Solicitud</button>
+      </form>
+    </div>
+
+    <!-- Pie de página -->
+    <div class="footer">
+      <p>&copy; 2025 Todos los derechos reservados</p>
+    </div>
+
+    <script>
+        localStorage.setItem("rol", "solicitante");
+    </script>
+
+</body>
+</html>

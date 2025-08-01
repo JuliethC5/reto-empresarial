@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body class="admin">
+    <div class="title-bar-2">
+    <h1>Panel Administrador</h1>
+    <button id="cerrar-sesion" class="logout-btn" title="Cerrar sesión" onclick="window.location.href='index.html'">
+      <span class="texto">Cerrar sesión</span>
+    </button>    
+   </div>
+
+   <body>
+  <h1>Solicitudes de Viaje Registradas</h1>
+
+  <div class="form-section">
+    <h2>Filtro de solicitudes</h2>
+    <input type="text" id="filtro-nombre" placeholder="Buscar por nombre...">
+    <select id="filtro-estado">
+      <option value="">Todos los estados</option>
+      <option value="solicitado">Solicitado</option>
+      <option value="revision">En Revisión</option>
+      <option value="ejecucion">En Ejecución</option>
+      <option value="aprobado">Aprobado por el Usuario</option>
+      <option value="cerrado">Cerrado</option>
+    </select>
+    <div id="lista-solicitudes"></div>
+  </div>
+
+  
+
+  <script src="JS/listarSolicitudes.js"></script>
+</body>
+
+
+    <!-- Pie de página -->
+    <div class="footer">
+      <p>&copy; 2025 Todos los derechos reservados</p>
+    </div>
+
+    <script src="JS/listarSolicitudes.js"></script>
+
+</body>
+</html>
